@@ -120,11 +120,11 @@ free choice of the initial hypersurface. We solve the two constraints radially
 for \(m\) and \(B_0\), with \(a_0(r)=[1-2m(r)/r+(rB_0(r))^2]^{-1/2}\) and
 \(A_0\) chosen by `kr_ansatz` in the parameter file:
 
-- `"marsa_choptuik"` (default), Eq. (5.5) of the paper:
+- `"marsa_choptuik"`, Eq. (5.5) of the paper:
 \[
  A_0(r)=-\frac{2m(r)(r+m(r))}{[r(r+2m(r))]^{3/2}}.
 \]
-- `"fortran"`, `set_kr` of `fortran_three_plus_one` (`marsa_MMIEF_v2.f`, `cc = 1`,
+- `"fortran"` (default), `set_kr` of `fortran_three_plus_one` (`marsa_MMIEF_v2.f`, `cc = 1`,
   `k1 = 0` at \(t=0\); its units \(4\pi G=1\) converted to \(G=1\)), with
   \(q=1+arB\):
 \[

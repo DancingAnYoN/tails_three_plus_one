@@ -239,6 +239,8 @@ function load_run(directory::AbstractString)
         error("Unsupported MMIEF output schema version")
     # Rebuild the Config from the saved keyword values.
     raw=TOML.parsefile(joinpath(directory,"config.toml"))
+    # Runs written before kr_ansatz existed used Eq. (5.5) of Marsa & Choptuik.
+    haskey(raw,"kr_ansatz") || (raw["kr_ansatz"]="marsa_choptuik")
     opts=(Symbol(k)=>v for (k,v) in raw)
     p=Config(;opts...)
     # Grid and final state.
