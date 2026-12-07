@@ -8,7 +8,8 @@ using MMIEF, Printf
 
 const REFERENCE_CONFIG = (rmax=80.0, dr=0.5, cfl=0.15, tmax=80.0, ko_strength=0.025,
                           pulse_amplitude=1e-4, output_dt=0.5, snapshot_dt=1.0,
-                          profile_stride=2, observers=[10.0, 30.0, 50.0])
+                          profile_stride=2, observers=[10.0, 30.0, 50.0],
+                          kr_ansatz="marsa_choptuik")   # the reference predates kr_ansatz
 
 function write_reference(data, dir)
     open(joinpath(dir, "series.csv"), "w") do io

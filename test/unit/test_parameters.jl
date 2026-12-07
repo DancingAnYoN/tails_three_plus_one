@@ -26,9 +26,9 @@ using MMIEF
         @test_throws ErrorException read_parameters(file("[time]\ntmax = \"long\"\n"))
         @test_throws ErrorException read_parameters(file("[observers]\nJ = [30, 30]\n"))
         @test_throws ErrorException read_parameters(file("[grid]\nrmax = 10\n"))   # observers outside
-        # Initial K^r_r choice: paper (5.5) by default, or the Fortran code's.
-        @test read_parameters(file(""))[1].kr_ansatz == "marsa_choptuik"
-        @test read_parameters(file("[initial_data]\nkr_ansatz = \"fortran\"\n"))[1].kr_ansatz == "fortran"
+        # Initial K^r_r choice: the Fortran code's by default, or paper (5.5).
+        @test read_parameters(file(""))[1].kr_ansatz == "fortran"
+        @test read_parameters(file("[initial_data]\nkr_ansatz = \"marsa_choptuik\"\n"))[1].kr_ansatz == "marsa_choptuik"
         @test_throws ErrorException read_parameters(file("[initial_data]\nkr_ansatz = \"vaidya\"\n"))
     end
 end
@@ -48,6 +48,11 @@ end
         back = load_run(out)
         @test back.signals_r == data.signals_r
         @test back.settings.observers_r == p.observers_r
+        @test back.settings.kr_ansatz == p.kr_ansatz
+        # Output written before kr_ansatz existed was made with Eq. (5.5).
+        cfg = joinpath(out, "config.toml")
+        write(cfg, join(filter(l -> !startswith(l, "kr_ansatz"), readlines(cfg)), "\n"))
+        @test load_run(out).settings.kr_ansatz == "marsa_choptuik"
         # Only r observers: allowed. No observers at all: an error.
         write(path, "[observers]\nJ = []\nr = 30\n")
         @test read_parameters(path)[1].observers == Float64[]
